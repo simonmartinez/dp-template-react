@@ -1,0 +1,65 @@
+{
+  "title": "Dashboard One",
+  "filters": {
+    "position": "sidebar",
+    "items": [
+      {
+        "type": "range-date",
+        "key": "range_date",
+        "label": "Range Date"
+      },
+      {
+        "type": "select",
+        "key": "station_name",
+        "label": "Station",
+        "dictionary": "station_name-dictionary",
+        "displayField": "station_name",
+        "valueField": "station_name",
+        "placeholder": "Select a station"
+      }
+    ]
+  },
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "chart",
+          "id": "dashboardone-piechart",
+          "chartType": "PieChart",
+          "title": "Average rides per day",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus condimentum pellentesque massa, non rhoncus diam dictum nec. Mauris tempus purus eu odio finibus, non condimentum ante iaculis. Donec aliquet quis est at accumsan. Aenean at sapien tincidunt, posuere sapien eget, finibus turpis. In egestas est diam, ac convallis libero varius eu. Donec at leo nisl. Aenean pretium finibus tincidunt. Duis lacinia vitae diam lobortis facilisis. Praesent faucibus facilisis ligula blandit fringilla. Nunc pellentesque sapien eu ex congue mollis.",
+          "query": {
+            "data": { "fields": { "avg_rides_per_day_per_station": ["select"] } },
+            "scale": { "fields": ["week_day"] },
+            "filter": {}
+          },
+          "dictionary": {
+            "ref": "week_day_label-dictionary",
+            "value": "week_day_label"
+          },
+          "filterKeys": ["range_date", "station_name"]
+        },
+        {
+          "type": "chart",
+          "id": "dashboardone-barchart",
+          "chartType": "BarChart",
+          "title": "Station top 5",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          "query": {
+            "data": {
+              "limit": 5,
+              "skip": 0,
+              "fields": { "rides": ["sum"] }
+            },
+            "scale": { "fields": ["station_name"] },
+            "filter": {},
+            "order": { "rides": "desc" }
+          },
+          "filterKeys": ["range_date"]
+        }
+      ]
+    }
+  ]
+}

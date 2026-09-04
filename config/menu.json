@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "type": "link",
+      "label": "menu.home",
+      "icon": "Home",
+      "path": "/"
+    },
+    {
+      "type": "dropdown",
+      "label": "Dashboards",
+      "icon": "LayoutDashboard",
+      "children": [
+        {
+          "type": "link",
+          "label": "Dashboard One",
+          "path": "/dashboard/one"
+        },
+        {
+          "type": "link",
+          "label": "Dashboard Two",
+          "path": "/dashboard/two"
+        }
+      ]
+    }
+  ],
+  "rightItems": [
+    { "type": "user-info" },
+    { "type": "language-switcher" },
+    { "type": "logout" }
+  ]
+}

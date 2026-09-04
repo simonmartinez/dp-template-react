@@ -1,0 +1,11 @@
+{
+  "menu.home": "Accueil",
+  "menu.logout": "Déconnexion",
+  "authentication.username": "Nom d'utilisateur",
+  "authentication.username_placeholder": "Votre nom d'utilisateur",
+  "authentication.password": "Mot de passe",
+  "authentication.password_placeholder": "Votre mot de passe",
+  "authentication.sign_in": "Se connecter",
+  "authentication.forgot_password": "Mot de passe oublié",
+  "authentication.back": "Retour"
+}

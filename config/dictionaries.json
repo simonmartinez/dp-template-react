@@ -1,0 +1,21 @@
+[
+  {
+    "id": "station_name-dictionary",
+    "query": {
+      "data": { "fields": { "station_name": ["max"] } },
+      "scale": { "fields": ["station_name", "station_id"] },
+      "order": { "station_name": "asc" },
+      "filter": {},
+      "dynamic_parameters": []
+    }
+  },
+  {
+    "id": "week_day_label-dictionary",
+    "query": {
+      "data": { "fields": { "week_day_label": ["max"] } },
+      "scale": { "fields": ["week_day_label"] },
+      "filter": {},
+      "dynamic_parameters": []
+    }
+  }
+]

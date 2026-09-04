@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "root": "/dashboard/one",
+  "menu": "file://config/menu.json",
+  "dashboards": {
+    "/dashboard/one": "file://config/dashboards/one.json",
+    "/dashboard/two": "file://config/dashboards/two.json"
+  },
+  "pages": {
+    "/": "file://config/pages/home.json"
+  },
+  "dictionaries": "file://config/dictionaries.json",
+  "i18n": {
+    "en": "file://config/i18n/en.json",
+    "fr": "file://config/i18n/fr.json"
+  }
+}

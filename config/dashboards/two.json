@@ -1,0 +1,87 @@
+{
+  "title": "Dashboard Two",
+  "filters": {
+    "position": "sidebar",
+    "items": [
+      {
+        "type": "range-date",
+        "key": "range_date",
+        "label": "Range Date"
+      },
+      {
+        "type": "select",
+        "key": "station_name",
+        "label": "Station",
+        "dictionary": "station_name-dictionary",
+        "displayField": "station_name",
+        "valueField": "station_name",
+        "placeholder": "Select a station"
+      }
+    ]
+  },
+  "layout": [
+    {
+      "type": "html",
+      "content": "<p class='p-2'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus condimentum pellentesque massa, non rhoncus diam dictum nec. Mauris tempus purus eu odio finibus, non condimentum ante iaculis. Donec aliquet quis est at accumsan. Aenean at sapien tincidunt, posuere sapien eget, finibus turpis. In egestas est diam, ac convallis libero varius eu. Donec at leo nisl. Aenean pretium finibus tincidunt. Duis lacinia vitae diam lobortis facilisis. Praesent faucibus facilisis ligula blandit fringilla. Nunc pellentesque sapien eu ex congue mollis.</p>"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "chart",
+          "id": "dashboardtwo-linechart",
+          "chartType": "LineChart",
+          "title": "Average rides per temperature",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          "query": {
+            "data": { "fields": { "avg_rides_per_day_per_station": ["select"] } },
+            "scale": { "fields": ["cat_temperature"] },
+            "filter": {}
+          },
+          "filterKeys": ["range_date", "station_name"]
+        },
+        {
+          "type": "chart",
+          "id": "dashboardtwo-barchart",
+          "chartType": "BarChart",
+          "title": "Rides per station",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus condimentum pellentesque massa, non rhoncus diam dictum nec.",
+          "query": {
+            "data": {
+              "limit": 20,
+              "skip": 0,
+              "fields": { "rides": ["sum"] }
+            },
+            "scale": { "fields": ["station_id"] },
+            "filter": {},
+            "order": { "rides": "desc" }
+          },
+          "dictionary": {
+            "ref": "station_name-dictionary",
+            "value": "station_name",
+            "id": "station_id"
+          },
+          "filterKeys": ["range_date"]
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "table",
+          "id": "dashboardtwo-table",
+          "title": "Average rides per station",
+          "query": {
+            "data": { "fields": { "avg_rides_per_day_per_station": ["select"] } },
+            "scale": { "fields": ["station_name", "station_id"] },
+            "filter": {},
+            "order": { "station_name": "asc" }
+          },
+          "filterKeys": ["range_date", "station_name"]
+        }
+      ]
+    }
+  ]
+}

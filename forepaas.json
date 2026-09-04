@@ -1,0 +1,31 @@
+{
+  "type": "app",
+  "language": "ts",
+  "framework": "rts",
+  "version": "1.1.1",
+  "node": 22,
+  "publicPath": "public",
+  "management": {
+    "architect": {
+      "version": 2,
+      "translate": true
+    }
+  },
+  "modules": {
+    "rts-architect": {
+      "version": "0.0.2"
+    },
+    "rts-authentication": {
+      "version": "0.0.2"
+    },
+    "rts-charts": {
+      "version": "0.0.1"
+    },
+    "rts-edition": {
+      "version": "0.0.2"
+    },
+    "ts-sdk": {
+      "version": "0.0.2"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "menu.home": "Home",
+    "menu.logout": "Logout",
+    "authentication.username": "Username",
+    "authentication.username_placeholder": "Your username",
+    "authentication.password": "Password",
+    "authentication.password_placeholder": "Your password",
+    "authentication.sign_in": "Sign in",
+    "authentication.forgot_password": "Forgot your password",
+    "authentication.back": "Back"
+}
